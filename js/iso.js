@@ -56,6 +56,7 @@ const chair=(model='ingolf',body='white',seat=body,o={})=>{const h=o.h||45,t=o.t
  if(model=='klassik'){a.push(pr('y',[[0,T],[W,T],[W,T+4],[W*.72,T+8],[W*.5,T+9.5],[W*.28,T+8],[0,T+4]],0,p,body),box(p,1,h+9,W-2*p,2,4,body));for(let i=0;i<5;i++)a.push(box(p+2.6+i*6.6,1.2,h+13,3,1.6,t-13,body))}
  if(model=='vertikal'){a.push(box(0,0,T,W,p,7,body),box(p,1,h+9,W-2*p,2,4,body));for(let i=0;i<4;i++)a.push(box(p+2.6+i*8.2,1.2,h+13,4.4,1.6,t-13,body))}
  if(model=='gorizontal'){a.push(box(0,0,T,W,p,3,body));for(let i=0;i<4;i++)a.push(box(p,1,h+9+i*10.4,W-2*p,2,5.4,body))}
+ if(model=='saydam')a.push(pr('z',[[-2,0],[W+2,0],[W+2,5],[W*.75,2.5],[W*.25,2.5],[-2,5]],T-1,T+9,body));
  return mv(a,-W/2,-D/2)};
 const table=(L,W,top='wood',leg='white',o={})=>{const a=[],h=75,q=7,i=6;
  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([x,y])=>a.push(box(x*(L/2-i)-q/2,y*(W/2-i)-q/2,0,q,q,h-4,leg)));
