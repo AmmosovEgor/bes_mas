@@ -35,16 +35,24 @@
 </header>
 
 <main>
-  <img class="hero" src="img/podarochnyy-yashchik.webp" width="910" height="1137" fetchpriority="high" alt="Подарочные ящики из обожжённого дерева">
-  <section class="intro">
-    <h1>Столярная мастерская</h1>
-    <p>Мебель из массива, вещи на заказ и деревянные сувениры. Якутск, с 2018 года.</p>
+  <section class="hero">
+    <img src="img/podarochnyy-yashchik.webp" width="910" height="1137" fetchpriority="high" alt="">
+    <div class="intro">
+      <h1>Столярная мастерская</h1>
+      <p>Мебель из массива, вещи на заказ и деревянные сувениры. Якутск, с 2018 года.</p>
+    </div>
   </section>
 
   <section id="massiv" class="album">
     <div class="head">
-      <h2>Изделия из массива</h2>
-      <p>Столы, стулья и кровати из сосны. Красим, тонируем или оставляем натуральный цвет под маслом и воском.</p>
+      <div>
+        <h2>Изделия из массива</h2>
+        <p>Столы, стулья и кровати из сосны. Красим, тонируем или оставляем натуральный цвет под маслом и воском.</p>
+      </div>
+      <div class="arrows">
+        <button class="arrow" type="button" data-dir="-1" aria-label="Назад: Изделия из массива"><svg aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 4l-8 8 8 8"/></svg></button>
+        <button class="arrow" type="button" data-dir="1" aria-label="Дальше: Изделия из массива"><svg aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 4l8 8-8 8"/></svg></button>
+      </div>
     </div>
     <div class="works">
       <button class="work" type="button" data-about="Столешница под маслом, белое подстолье">
@@ -52,15 +60,15 @@
         <span class="cap"><span class="name">Стол прямоугольный</span> <span class="price">40 000&nbsp;₽</span></span>
       </button>
       <button class="work" type="button" data-about="160 × 90 см, на 8 человек">
-        <img class="square" src="img/stol-ovalnyy.webp" width="596" height="745" loading="lazy" alt="Белый овальный стол на точёных ножках">
+        <img src="img/stol-ovalnyy.webp" width="596" height="745" loading="lazy" alt="Белый овальный стол на точёных ножках">
         <span class="cap"><span class="name">Стол овальный</span> <span class="price">44 000&nbsp;₽</span></span>
       </button>
       <button class="work" type="button" data-about="Массив сосны, белый">
-        <img class="tall" src="img/stul-ingolf.webp" width="682" height="852" loading="lazy" alt="Белые стулья с крестообразной спинкой в мастерской">
+        <img src="img/stul-ingolf.webp" width="682" height="852" loading="lazy" alt="Белые стулья с крестообразной спинкой в мастерской">
         <span class="cap"><span class="name">Стул «Ингольф»</span> <span class="price">7 000&nbsp;₽</span></span>
       </button>
       <button class="work" type="button" data-about="Диаметр 108 см, масло и глянцевый лак">
-        <img class="square" src="img/stol-kruglyy.webp" width="596" height="745" loading="lazy" alt="Круглый стол с тёмной столешницей">
+        <img src="img/stol-kruglyy.webp" width="596" height="745" loading="lazy" alt="Круглый стол с тёмной столешницей">
         <span class="cap"><span class="name">Стол круглый</span> <span class="price">34 000&nbsp;₽</span></span>
       </button>
       <button class="work" type="button" data-about="Диаметр 100 см, резные ножки">
@@ -75,8 +83,14 @@
   </section>
   <section id="zakaz" class="album">
     <div class="head">
-      <h2>Индивидуальные заказы</h2>
-      <p>Мебель под ваше место, лофт из дерева и металла, ремонт и реставрация. С чертежом поможем. <a href="https://wa.me/79142744334">Пришлите фото или эскиз и размеры</a>, ответим, сколько это стоит и когда будет готово.</p>
+      <div>
+        <h2>Индивидуальные заказы</h2>
+        <p>Мебель под ваше место, лофт из дерева и металла, ремонт и реставрация. С чертежом поможем.</p>
+      </div>
+      <div class="arrows">
+        <button class="arrow" type="button" data-dir="-1" aria-label="Назад: Индивидуальные заказы"><svg aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 4l-8 8 8 8"/></svg></button>
+        <button class="arrow" type="button" data-dir="1" aria-label="Дальше: Индивидуальные заказы"><svg aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 4l8 8-8 8"/></svg></button>
+      </div>
     </div>
     <div class="works">
       <button class="work" type="button" data-about="70 × 130 см, столешница 35 мм">
@@ -91,14 +105,27 @@
         <img src="img/stul-saydam.webp" width="451" height="564" loading="lazy" alt="Полубарный стул из светлой сосны">
         <span class="cap"><span class="name">Стул «Сайдам»</span> <span class="price">10 000&nbsp;₽</span></span>
       </button>
+      <div class="ask">
+        <h3>Нужно что-то другое?</h3>
+        <div>
+          <p>Пришлите фото или эскиз и размеры. Ответим, сколько это стоит и когда будет готово.</p>
+          <a href="https://wa.me/79142744334">Написать в WhatsApp</a>
+        </div>
+      </div>
     </div>
   </section>
   <section id="suveniry" class="album">
     <div class="head">
-      <h2>Сувениры</h2>
-      <p>Доски для кухни и подачи, подарочные ящики из карагача, лиственницы и сосны.</p>
+      <div>
+        <h2>Сувениры</h2>
+        <p>Доски для кухни и подачи, подарочные ящики из карагача, лиственницы и сосны.</p>
+      </div>
+      <div class="arrows">
+        <button class="arrow" type="button" data-dir="-1" aria-label="Назад: Сувениры"><svg aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 4l-8 8 8 8"/></svg></button>
+        <button class="arrow" type="button" data-dir="1" aria-label="Дальше: Сувениры"><svg aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 4l8 8-8 8"/></svg></button>
+      </div>
     </div>
-    <div class="works four">
+    <div class="works">
       <button class="work" type="button" data-about="Дерево с обжигом">
         <img src="img/podarochnyy-yashchik.webp" width="910" height="1137" loading="lazy" alt="Подарочные ящики из обожжённого дерева">
         <span class="cap"><span class="name">Подарочный ящик</span> <span class="price">1 500&nbsp;₽</span></span>
@@ -145,6 +172,24 @@
 </dialog>
 
 <script>
+// Карусели: стрелки листают на одну карточку, с конца возвращают в начало
+document.querySelectorAll('.album').forEach(album => {
+  const track = album.querySelector('.works');
+  const arrows = album.querySelector('.arrows');
+  const room = () => track.scrollWidth - track.clientWidth;
+  // Если все карточки помещаются, стрелки не нужны
+  new ResizeObserver(() => { arrows.hidden = room() <= 4; }).observe(track);
+  arrows.querySelectorAll('.arrow').forEach(button => button.addEventListener('click', () => {
+    const dir = Number(button.dataset.dir);
+    const [first, second] = track.children;
+    let left = track.scrollLeft + dir * (second.offsetLeft - first.offsetLeft);
+    if (dir > 0 && track.scrollLeft >= room() - 4) left = 0;
+    if (dir < 0 && track.scrollLeft <= 4) left = room();
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollTo({ left, behavior: calm ? 'auto' : 'smooth' });
+  }));
+});
+
 // Просмотр работы: данные берутся из карточек, листание по кругу
 const works = [...document.querySelectorAll('.work')];
 const view = document.querySelector('.view');
