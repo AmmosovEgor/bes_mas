@@ -57,8 +57,7 @@ const page=(f,title,desc,body)=>fs.writeFileSync(f+'.html',`<!DOCTYPE html>
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
-<!-- Когда появится домен, укажите здесь полный адрес: https://ваш-домен/img/og.jpg -->
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="https://besmas.vercel.app/img/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/montserrat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
