@@ -21,8 +21,8 @@ document.body.insertAdjacentHTML('beforeend',`<dialog id="item" aria-labelledby=
 const D=$('#item'),C=$('#cart');let cur=null,edit=-1;
 
 const drawItem=()=>{const g=G[cur.id];$('.ip',D).innerHTML=pic(cur.id,cur.o);const p=g.price(cur.o,cur.n);$('.ipr',D).textContent=p==null?'Цену посчитаем':rub(p*cur.n);
- const next=g.tiers&&GOODS.CHAIR.find(t=>t[0]>cur.n);$('#tip').textContent=!g.tiers?'':cur.n>=20?'Для большой партии посчитаем отдельную цену.':(cur.n>1?`По ${rub(p)} за стул. `:'')+(next?`От ${next[0]} штук по ${rub(g.price(cur.o,next[0]))}.`:'');
- $('.memo textarea',D).placeholder=cur.o.size=='other'?'Напишите размер матраса, например 160 × 200':g.opts.includes(G.doska.opts[0])?'Например: какую надпись сделать':g.tiers?'Например: выше на 3 см, с подлокотниками':'Например: нужный размер'};
+ $('#tip').textContent=g.each&&cur.n>1?`По ${rub(p)} за стул.`:'';
+ $('.memo textarea',D).placeholder=cur.o.size=='other'?'Напишите размер матраса, например 160 × 200':g.opts.includes(G.doska.opts[0])?'Например: какую надпись сделать':g.each?'Например: выше на 3 см, с подлокотниками':'Например: нужный размер'};
 const drawOpts=()=>{$('.io',D).innerHTML=opts(cur.id,cur.o).map(q=>`<fieldset><legend>${q.t}</legend><div class="o">${q.o.map(v=>`<label><input type="radio" name="${q.k}" value="${v[0]}"${cur.o[q.k]==v[0]?' checked':''}/><span>${v[1]}</span></label>`).join('')}</div></fieldset>`).join('')};
 const open=(id,k=-1)=>{edit=k;cur=k<0?{id,o:{...G[id].def},n:1,memo:''}:structuredClone(cart.items[k]);$('#item-h').textContent=G[cur.id].name;$('.id',D).textContent=G[cur.id].desc;$('#memo').value=cur.memo;$('#qty').value=cur.n;$('#put').textContent=k<0?'В корзину':'Сохранить';drawOpts();drawItem();D.showModal();$('.if',D).scrollTop=0};
 const setN=n=>{cur.n=Math.min(999,Math.max(1,Math.round(n)||1));drawItem()};

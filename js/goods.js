@@ -7,15 +7,15 @@ const pick=(...k)=>k.map(v=>[v,COLOR[v][0].toUpperCase()+COLOR[v].slice(1)]);
 const mat=c=>c=='other'?'orange':c;
 const FINISH={k:'finish',t:'Лак и покрытие',o:[['matt','Матовый лак'],['gloss','Глянцевый лак'],['oil','Масло и воск'],['ask','Посоветуйте']]};
 const ENGR={k:'engr',t:'Надпись или логотип',o:[['no','Без надписи'],['yes','С надписью или логотипом']]};
-// цена стула за штуку: [от скольких штук, белое сиденье, натуральное, мягкое]
-const CHAIR=[[1,6500,7000,8500],[4,6300,6800,8300],[6,6200,6600,8100],[8,6000,6400,8000]];
-const chairPrice=(o,n)=>{let r=CHAIR[0];CHAIR.forEach(t=>{if(n>=t[0])r=t});return r[{same:1,wood:2,soft:3}[o.seat]||1]};
+// цена стула за штуку: белое сиденье, натуральное, мягкое
+const CHAIR={same:6500,wood:7000,soft:8500};
+const chairPrice=o=>CHAIR[o.seat]||CHAIR.same;
 const FAB={grey:'fgrey',blue:'blue',yellow:'yellow',other:'orange'};
 const chairOpts=[
  {k:'color',t:'Цвет каркаса',o:pick('white','wood','dark','black','other')},
  {k:'seat',t:'Сиденье',o:[['same','В цвет каркаса'],['wood','Натуральное'],['soft','Мягкое']]},
  {k:'fabric',t:'Обивка',o:[['grey','Серая'],['blue','Синяя'],['yellow','Жёлтая'],['other','Другая']],if:o=>o.seat=='soft'},FINISH];
-const mkChair=(m,name,desc)=>({name:'Стул «'+name+'»',short:name,desc,from:6500,opts:chairOpts,def:{color:'white',seat:'wood',fabric:'blue',finish:'matt'},price:chairPrice,tiers:1,
+const mkChair=(m,name,desc)=>({name:'Стул «'+name+'»',short:name,desc,from:6500,opts:chairOpts,def:{color:'white',seat:'wood',fabric:'blue',finish:'matt'},price:chairPrice,each:1,
  draw:o=>chair(m,mat(o.color),o.seat=='soft'?FAB[o.fabric]:o.seat=='wood'?'wood':mat(o.color),{soft:o.seat=='soft'})});
 const tableOpts=[{k:'top',t:'Цвет столешницы',o:pick('wood','white','dark','greyw','other')},{k:'legs',t:'Цвет ножек',o:pick('white','wood','dark','black','other')},
  {k:'shape',t:'Форма столешницы',o:[['rect','Прямоугольная'],['oval','Овальная']]},{k:'leg',t:'Ножки',o:[['plain','Прямые'],['turned','Точёные'],['carved','Резные']]},FINISH];
@@ -44,7 +44,7 @@ doska:{name:'Доска для подачи',desc:'53 × 12 см, карагач
 toporik:{name:'Доска-топорик',desc:'19 × 38 см, лиственница',from:1800,opts:[ENGR],def:{engr:'no'},price:()=>1800,draw:()=>[slab([[-34,-26],[26,-26],[34,-18],[34,14],[18,26],[-20,30],[-38,22]],0,5,'wood'),slab(ov(40,13,6,52,-14),0,5,'wood'),cyl(64,-14,3,5,.5,'white')]},
 nabor:{name:'Набор из трёх досок',desc:'До 29 × 38 см, карагач',from:7900,opts:[ENGR],def:{engr:'no'},price:()=>7900,draw:()=>[[46,'dark'],[38,'wood'],[30,'dark']].map((a,i)=>cyl(0,0,a[0],i*6.4,6,a[1],a[0]*.86)).concat(cyl(0,-16,6,19.2,.5,'white',4))},
 box:{name:'Подарочный ящик',desc:'С ручкой, дерево с обжигом',from:1500,opts:[ENGR],def:{engr:'no'},price:()=>1500,draw:()=>{const a=[box(0,3,0,70,34,3,'wood')];for(let i=0;i<3;i++)a.push(box(0,37,1+i*9,70,2.4,7.6,'wood'),box(0,.6,1+i*9,70,2.4,7.6,'wood'));[-3,70].forEach(x=>a.push(pr('x',[[0,0],[40,0],[40,28],[24,56],[16,56],[0,28]],x,x+3,'wood')));a.push(box(0,18,48,70,4,4,'dark'));return a}}};
-const GROUPS=[['stulya','Стулья','Сосна, белая эмаль или тонировка. От четырёх штук каждый стул дешевле.',['ingolf','klassik','vertikal','gorizontal']],['stoly','Столы','Массив сушёной сосны. Цена зависит от формы столешницы и ножек.',['t140','t160','t180','krug']],['dom','Дом и двор','Готовые модели, которые мы делаем постоянно.',['taburet','desk','bed','mangal']],['doski','Доски и подарки','Можно добавить вашу надпись или логотип.',['doska','toporik','nabor','box']]];
+const GROUPS=[['stulya','Стулья','Сосна, белая эмаль или тонировка.',['ingolf','klassik','vertikal','gorizontal']],['stoly','Столы','Массив сушёной сосны. Цена зависит от формы столешницы и ножек.',['t140','t160','t180','krug']],['dom','Дом и двор','Готовые модели, которые мы делаем постоянно.',['taburet','desk','bed','mangal']],['doski','Доски и подарки','Можно добавить вашу надпись или логотип.',['doska','toporik','nabor','box']]];
 const opts=(id,o)=>G[id].opts.filter(q=>!q.if||q.if(o));
 const label=(id,o)=>opts(id,o).map(q=>{const v=q.o.find(x=>x[0]==o[q.k]);return v?[q.t.replace(', см',''),v[1]+(q.t.includes(', см')&&v[0]!='other'?' см':'')]:null}).filter(Boolean);
 const rub=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0₽';
@@ -65,5 +65,5 @@ const kit=s=>{const rd=s.t=='krug',ch=()=>chair(s.m,'white',s.s=='soft'?'blue':s
   if(ends)o.push(...mv(rot(ch(),3),-L/2-14,0),...mv(rot(ch(),1),L/2+14,0))}
  const R=(x,y,z=0)=>I.P(x,y,z).map(f).join(' '),a=rd?118:150,b=rd?118:108,q=(p,c)=>`<path fill="${c}" d="M${p.join('L')}Z"/>`;
  return q([R(-a,-b),R(a,-b),R(a,b),R(-a,b)],'#EF7F1A')+q([R(-a,b),R(a,b),R(a,b,-12),R(-a,b,-12)],'#8F470A')+q([R(a,-b),R(a,b),R(a,b,-12),R(a,-b,-12)],'#C9620A')+I.draw(o).svg};
-return{G,GROUPS,CHAIR,opts,label,rub,pic,kit,chairPrice}})();
+return{G,GROUPS,opts,label,rub,pic,kit}})();
 if(typeof module!='undefined')module.exports=GOODS;
